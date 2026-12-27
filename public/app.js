@@ -192,13 +192,13 @@ function showAlbums() {
   );
 }
 
-function open(list, isDemo) {
+function open(list, isDemo, connected) {
   workouts = list.filter((workout) => workout.exercises.some((exercise) => exercise.sets.length));
   // The oldest loaded workout names the band, so the name stays put while you listen
   band = bandName(isDemo ? "demo" : workouts.at(-1).id);
   $("list-title").textContent = isDemo ? "Sample songs" : "Your discography";
   $("list-note").textContent = isDemo
-    ? "Made from invented workouts. Connect Hevy to hear your own."
+    ? `Made from invented workouts.${connected ? "" : " Connect Hevy to hear your own."}`
     : `Your latest ${workouts.length} workouts. A record means more weight than in any earlier workout shown here.`;
   showAlbums();
   choose(workouts[0]);
@@ -268,4 +268,4 @@ $("disconnect").hidden = !answer.connected;
 const mine = (answer.workouts ?? []).filter((workout) => workout.exercises.some((exercise) => exercise.sets.length));
 if (answer.error) notice(ERRORS[answer.error]);
 else if (answer.connected && !mine.length) notice(ERRORS.empty);
-open(mine.length ? mine : demoWorkouts, !mine.length);
+open(mine.length ? mine : demoWorkouts, !mine.length, answer.connected);
