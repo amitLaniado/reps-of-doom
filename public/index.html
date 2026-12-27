@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reps of Doom: your Hevy workout as a metal song</title>
+<meta name="description" content="Every workout you log in Hevy becomes a heavy metal song. Every rep is a hit, heavier weights tune the guitars lower, and a record gets a guitar solo.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <p class="logo">Reps of Doom</p>
+  <div class="account">
+    <button id="unit" type="button" class="quiet"></button>
+    <a id="connect" class="button" href="/api/login">Connect Hevy</a>
+    <button id="disconnect" type="button" class="quiet" hidden>Disconnect</button>
+  </div>
+</header>
+<p id="notice" role="status" hidden></p>
+<main>
+  <section class="player" aria-label="Song">
+    <canvas id="cover" role="img" aria-label="Album cover"></canvas>
+    <div class="stage">
+      <p id="band"></p>
+      <h1 id="title"></h1>
+      <p id="facts"></p>
+      <div class="controls">
+        <button id="play" type="button" class="button big">Unleash</button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
+        <span id="clock">0:00</span>
+      </div>
+      <ol id="lyrics" aria-label="Lyrics, one line for each set"></ol>
+      <div class="save">
+        <button id="save-song" type="button" class="quiet">Save song (WAV)</button>
+        <button id="save-cover" type="button" class="quiet">Save cover</button>
+      </div>
+    </div>
+  </section>
+  <section class="discography">
+    <h2 id="list-title">Discography</h2>
+    <p id="list-note"></p>
+    <ol id="albums"></ol>
+  </section>
+  <section class="how">
+    <h2>How a workout becomes a song</h2>
+    <dl>
+      <div><dt>Every rep</dt><dd>is one hit on the guitar and the kick drum. Fast songs play each set twice.</dd></div>
+      <div><dt>Your heaviest set</dt><dd>tunes the guitars. 60 kg gets you Drop D, 180 kg gets you Drop A.</dd></div>
+      <div><dt>Your usual reps</dt><dd>pick the genre. Sets of 5 are doom. Sets of 20 are speed metal.</dd></div>
+      <div><dt>Each exercise</dt><dd>has its own riff, and keeps it every week.</dd></div>
+      <div><dt>Warm-ups</dt><dd>are the quiet intro.</dd></div>
+      <div><dt>Failure</dt><dd>gets screamed.</dd></div>
+      <div><dt>Drop sets</dt><dd>fall to half speed.</dd></div>
+      <div><dt>A new record</dt><dd>earns a guitar solo.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>Made for Hevy Labs. Not affiliated with Hevy. <a href="privacy">Privacy</a> · <a href="https://github.com/amitLaniado/reps-of-doom">Source code</a></p>
+</footer>
+</body>
+</html>

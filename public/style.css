@@ -1,0 +1,59 @@
+@font-face { font-family: "Metal Mania"; src: url(fonts/MetalMania-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/BarlowCondensed-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/BarlowCondensed-Bold.ttf); font-weight: 700; font-display: swap; }
+:root { --ink: #0c0b0a; --bone: #f1e9da; --ash: #a89f90; --line: #3a342c; --fire: #ff5a1f; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 500 1.2rem/1.4 "Barlow Condensed", sans-serif; }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding-block: 1rem; }
+h1, h2, p, ol, dl, dd { margin: 0; padding: 0; }
+.logo { font: 2.1rem/1 "Metal Mania", serif; color: var(--fire); }
+.logo a { color: inherit; text-decoration: none; }
+.account { display: flex; gap: .5rem; align-items: center; }
+a { color: var(--bone); text-underline-offset: .2em; }
+button, .button { font: 700 1.1rem/1 "Barlow Condensed", sans-serif; min-height: 44px; padding: .6rem 1rem; border: 0; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.button { background: var(--fire); color: #140700; }
+.button:hover { background: #ff7a45; }
+.quiet { background: none; color: var(--bone); box-shadow: inset 0 0 0 1px var(--line); }
+.quiet:hover { box-shadow: inset 0 0 0 1px var(--ash); }
+.big { font-size: 1.4rem; min-width: 8.5rem; min-height: 52px; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+#notice { max-width: 1140px; margin: 0 auto .75rem; padding: .7rem 1.25rem; background: #2a160c; border-left: 4px solid var(--fire); }
+.player { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+#cover { width: 100%; aspect-ratio: 1; display: block; background: #15120f; }
+.stage { min-width: 0; display: flex; flex-direction: column; gap: .6rem; }
+#band { color: var(--ash); font-size: 1.3rem; }
+h1 { font: 400 clamp(2.2rem, 5vw, 3.6rem)/1 "Metal Mania", serif; text-wrap: balance; overflow-wrap: anywhere; }
+#facts { color: var(--ash); }
+.controls { display: flex; align-items: center; gap: 1rem; margin: .4rem 0; }
+#seek { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--fire); }
+#clock { font-variant-numeric: tabular-nums; min-width: 2.6rem; }
+#lyrics { list-style: none; height: 19rem; overflow-y: auto; position: relative; border-block: 1px solid var(--line); padding: .4rem 0; }
+#lyrics button { width: 100%; background: none; color: var(--ash); text-align: left; justify-content: flex-start; font-weight: 500; font-size: 1.25rem; line-height: 1.2; padding: .4rem .6rem; border-radius: 0; }
+#lyrics button:hover { color: var(--bone); }
+#lyrics .verse { padding: .7rem .6rem .1rem; color: var(--fire); font-weight: 700; }
+#lyrics .now button { color: var(--ink); background: var(--bone); font-weight: 700; }
+#lyrics .record button::after { content: "Solo"; margin-left: auto; padding: .15rem .5rem; border-radius: 3px; background: var(--fire); color: #140700; font-size: .95rem; font-weight: 700; }
+.save { display: flex; flex-wrap: wrap; gap: .5rem; }
+.discography, .how { margin-top: 3.5rem; }
+h2 { font: 400 2rem/1.1 "Metal Mania", serif; margin-bottom: .3rem; }
+#list-note { color: var(--ash); margin-bottom: 1rem; }
+#albums { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.25rem 1rem; }
+#albums button { display: block; width: 100%; padding: 0; background: none; color: var(--bone); text-align: left; line-height: 1.2; }
+#albums canvas { width: 100%; aspect-ratio: 1; display: block; margin-bottom: .5rem; background: #15120f; }
+#albums [aria-current] canvas { outline: 4px solid var(--fire); }
+#albums b { display: block; overflow-wrap: anywhere; }
+#albums span { color: var(--ash); font-weight: 500; }
+.how dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem 2rem; margin-top: .8rem; }
+dt { font-weight: 700; color: var(--fire); }
+footer { margin-top: 3.5rem; padding-block: 1.25rem 2rem; color: var(--ash); }
+.text { max-width: 760px; margin: 0 auto; }
+.text h2 { font-size: 1.6rem; margin-top: 1.6rem; }
+@media (max-width: 800px) {
+  .player { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  #lyrics { height: 15rem; }
+  #albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) { #lyrics { scroll-behavior: smooth; } }
