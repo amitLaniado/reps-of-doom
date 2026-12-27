@@ -47,7 +47,7 @@ To connect real accounts, create an app at developers.hevy.com with the scope `r
 - `HEVY_CLIENT_SECRET`
 - `HEVY_REDIRECT_URI`, only if the redirect address differs from the site's own address
 
-`vercel.json` has the settings for Vercel.
+The code runs on Vercel (`vercel.json`) or Cloudflare Workers (`wrangler.jsonc`).
 
 ## Licences
 
