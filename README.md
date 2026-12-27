@@ -19,7 +19,7 @@ The barbell on the cover is loaded to your real top weight, counting a 20 kg bar
 
 ## Try it
 
-Open the site and press **Unleash**. The sample songs need no account. Press **Connect Hevy** to hear your own latest 50 workouts.
+Open [the site](https://reps-of-doom.hello-techaround-il.workers.dev) and press **Unleash**. The sample songs need no account. Press **Connect Hevy** to hear your own latest 50 workouts.
 
 A record means more weight than in any earlier workout among those 50. Older workouts are not loaded.
 
